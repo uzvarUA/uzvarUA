@@ -93,3 +93,29 @@ done
 - Якщо в папці кілька MP4, використовується лише перший за алфавітом.
 - Назви файлів із пробілами можуть заважати конструкції `ls *.mp4`; краще використовувати назви без пробілів.
 - Повторювана трансляція одного відео має відповідати правилам Twitch щодо контенту й авторських прав.
+
+# Termux boot
+```bash
+#!/data/data/com.termux/files/usr/bin/sh
+
+PIDFILE="$HOME/.stream.pid"
+
+if [ -f "$PIDFILE" ]; then
+    PID=$(cat "$PIDFILE")
+
+    if kill -0 "$PID" 2>/dev/null; then
+        echo "Stream already running (PID $PID)"
+        exit 0
+    else
+        rm -f "$PIDFILE"
+    fi
+fi
+
+termux-wake-lock
+
+cd "$HOME/stream"
+
+nohup ./start.sh > stream.log 2>&1 &
+
+echo $! > "$PIDFILE"
+```
