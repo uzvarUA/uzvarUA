@@ -1,3 +1,101 @@
+# FFmpeg
+## Аудіо + ffmpeg
+```bash
+#!/data/data/com.termux/files/usr/bin/bash
+
+while true; do
+    clear
+    echo "===================="
+    echo "      MP3 MENU"
+    echo "===================="
+    echo "1. Обробити MP3"
+    echo "2. Створити list.txt"
+    echo "3. Об'єднати MP3 із list.txt"
+    echo "4. Вийти"
+    echo
+    read -p "Вибір: " choice
+
+    case "$choice" in
+        1)
+            read -p "Шлях до MP3-файлу: " INPUT
+
+            if [ ! -f "$INPUT" ]; then
+                echo "Файл не знайдено!"
+                read -p "Enter..."
+                continue
+            fi
+
+            if [[ ! "$INPUT" =~ \.mp3$ ]]; then
+                echo "Помилка: потрібен файл .mp3"
+                read -p "Enter..."
+                continue
+            fi
+
+            OUTPUT="bill_$(basename "$INPUT" .mp3).mp3"
+
+            ffmpeg -y -i "$INPUT" \
+                -af "asetrate=44100*1.3,aresample=44100,atempo=0.92,aecho=0.8:0.88:60:0.4" \
+                "$OUTPUT"
+
+            echo
+            echo "Готово: $OUTPUT"
+            read -p "Enter..."
+            ;;
+        2)
+            LIST="list.txt"
+            > "$LIST"
+
+            echo "Перевірка MP3..."
+
+            find . -type f -iname "*.mp3" | sort | while IFS= read -r file; do
+                if ffmpeg -v error -i "$file" -f null - 2>/dev/null; then
+                    echo "file '$file'" >> "$LIST"
+                    echo "[OK] $file"
+                else
+                    echo "[BAD] $file"
+                fi
+            done
+
+            echo
+            echo "Готово. Список справних MP3 збережено у $LIST"
+            read -p "Enter..."
+            ;;
+        3)
+            if [ ! -f list.txt ]; then
+                echo "Файл list.txt не знайдено!"
+                read -p "Enter..."
+                continue
+            fi
+
+            read -p "Назва вихідного файлу [merged.mp3]: " OUT
+
+            if [ -z "$OUT" ]; then
+                OUT="merged.mp3"
+            fi
+
+            ffmpeg -y -f concat -safe 0 -i list.txt -c copy "$OUT"
+
+            if [ $? -eq 0 ]; then
+                echo "Готово: $OUT"
+            else
+                echo "Помилка об'єднання!"
+            fi
+
+            read -p "Enter..."
+            ;;
+        4)
+            echo "Вихід..."
+            exit 0
+            ;;
+        *)
+            echo "Невірний вибір!"
+            sleep 1
+            ;;
+    esac
+done
+```
+
+---
 # Скрипт цілодобового стрімінгу на Twitch
 *(Termux + FFmpeg)*
 
