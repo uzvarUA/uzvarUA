@@ -1,3 +1,100 @@
+# Minecraft Bedrock Patch World Backup & Restore (aShell + Shizuku)
+
+Прості команди для резервного копіювання та відновлення світів Minecraft Bedrock Edition за допомогою aShell і Shizuku без root-доступу.
+
+## Вимоги
+
+- Minecraft Bedrock Edition Patch
+- Shizuku
+- aShell
+- Доступ до `Android/data`
+
+---
+
+## Шлях до світів
+
+```text
+/sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds
+```
+
+---
+
+## Перегляд списку світів
+
+```sh
+ls /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds
+```
+
+---
+
+## Резервне копіювання всіх світів
+
+```sh
+mkdir -p /sdcard/Download/Minecraft_Backup
+cp -r /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds /sdcard/Download/Minecraft_Backup/
+```
+
+Резервна копія буде створена в:
+
+```text
+/sdcard/Download/Minecraft_Backup/
+```
+
+---
+
+## Резервне копіювання одного світу
+
+```sh
+cp -r "/sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds/ІМЯ_СВІТУ" /sdcard/Download/
+```
+
+---
+
+## Відновлення одного світу
+
+```sh
+cp -r /sdcard/Download/ІМЯ_СВІТУ /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds/
+```
+
+---
+
+## Відновлення всіх світів
+
+```sh
+cp -r /sdcard/Download/Minecraft_Backup/minecraftWorlds/* /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds/
+```
+
+---
+
+## Заміна існуючого світу
+
+Видалити старий світ:
+
+```sh
+rm -rf /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds/ІМЯ_СВІТУ
+```
+
+Скопіювати резервну копію:
+
+```sh
+cp -r /sdcard/Download/ІМЯ_СВІТУ /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds/
+```
+
+---
+
+## Перевірка результату
+
+```sh
+ls /sdcard/Android/data/com.mojang.minecraftpe.morphe/files/games/com.mojang/minecraftWorlds
+```
+
+---
+
+## Ліцензія
+
+Вільне використання та поширення.
+
+---
 # FFmpeg
 ## Аудіо + ffmpeg
 ```bash
