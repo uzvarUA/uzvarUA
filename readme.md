@@ -11,6 +11,13 @@
 
 ---
 
+## Дозвіл
+```
+appops set com.mojang.minecraftpe.morphe MANAGE_EXTERNAL_STORAGE allow
+```
+
+---
+
 ## Шлях до світів
 
 ```text
