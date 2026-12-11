@@ -1,3 +1,13 @@
+# Сід:
+```
+1692320351158173418
+```
+# Координати
+```
+/tp 182 100 -762
+```
+
+---
 # Minecraft Bedrock Patch World Backup & Restore (aShell + Shizuku)
 
 Прості команди для резервного копіювання та відновлення світів Minecraft Bedrock Edition за допомогою aShell і Shizuku без root-доступу.
